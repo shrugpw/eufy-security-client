@@ -288,6 +288,7 @@ export class Station extends TypedEmitter<StationEvents> {
     this.p2pSession.on("storage info hb3", (channel: number, storageInfo: StorageInfoBodyHB3) =>
       this.onStorageInfoHB3(channel, storageInfo)
     );
+    this.p2pSession.on("push notification", (message: PushMessage) => this.onPushNotification(message));
     this.p2pSession.on("sequence error", (channel: number, command: number, sequence: number, serialnumber: string) =>
       this.onSequenceError(channel, command, sequence, serialnumber)
     );
@@ -16889,6 +16890,10 @@ export class Station extends TypedEmitter<StationEvents> {
 
   private onStorageInfoHB3(channel: number, storageInfo: StorageInfoBodyHB3): void {
     this.emit("storage info hb3", this, channel, storageInfo);
+  }
+
+  private onPushNotification(message: PushMessage): void {
+    this.emit("push notification", this, message);
   }
 
   public setMirrorMode(device: Device, value: boolean): void {
